@@ -1,0 +1,24 @@
+# Technician Runbook: Network & Portal Connectivity Diagnostics
+Standard diagnostic workflow for first-line ICT support analysts investigating E-Campus
+connectivity failures, timeouts, and DNS errors.
+## 1. Command-Line Connectivity Checks
+Guide the user (or run locally) to isolate local network, DNS, and routing faults:
+| Command | Purpose | What to Look For |
+| :--- | :--- | :--- |
+| `ping 8.8.8.8` | Tests raw internet reachability (IPv4) | `0% packet loss` confirms active
+internet connectivity. |
+| `nslookup campus.icdfa.edu.ng` | Verifies DNS name resolution | Returns a valid IP address;
+`NXDOMAIN` or timeout indicates a DNS issue. |
+| `ipconfig /flushdns` | Clears corrupted local DNS cache (Windows) | Resolves stale DNS records
+after portal server updates. |
+| `tracert campus.icdfa.edu.ng` | Traces packet path and latency hops | Identifies where packets
+drop between user ISP and host server. |
+## 2. Common HTTP Error Triage
+* **401 Unauthorized / 403 Forbidden:** Invalid session token, expired credentials, or restricted
+role permissions. Clear cookies or verify user enrolment status.
+* **404 Not Found:** Broken or outdated bookmark link. Direct the user back to the main portal
+root URL.
+* **500 Internal Server Error / 502 Bad Gateway:** Backend application or web server fault. Check
+if multiple users are affected and escalate immediately to Tier-2 / Systems Administration.
+* **504 Gateway Timeout:** Server overload or upstream timeout. Advise user to wait 5 minutes and
+retry; log incident if persistent.
