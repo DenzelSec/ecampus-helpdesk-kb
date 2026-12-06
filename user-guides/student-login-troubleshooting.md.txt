@@ -1,24 +1,40 @@
-# Technician Runbook: Network & Portal Connectivity Diagnostics
-Standard diagnostic workflow for first-line ICT support analysts investigating E-Campus
-connectivity failures, timeouts, and DNS errors.
-## 1. Command-Line Connectivity Checks
-Guide the user (or run locally) to isolate local network, DNS, and routing faults:
-| Command | Purpose | What to Look For |
-| :--- | :--- | :--- |
-| `ping 8.8.8.8` | Tests raw internet reachability (IPv4) | `0% packet loss` confirms active
-internet connectivity. |
-| `nslookup campus.icdfa.edu.ng` | Verifies DNS name resolution | Returns a valid IP address;
-`NXDOMAIN` or timeout indicates a DNS issue. |
-| `ipconfig /flushdns` | Clears corrupted local DNS cache (Windows) | Resolves stale DNS records
-after portal server updates. |
-| `tracert campus.icdfa.edu.ng` | Traces packet path and latency hops | Identifies where packets
-drop between user ISP and host server. |
-## 2. Common HTTP Error Triage
-* **401 Unauthorized / 403 Forbidden:** Invalid session token, expired credentials, or restricted
-role permissions. Clear cookies or verify user enrolment status.
-* **404 Not Found:** Broken or outdated bookmark link. Direct the user back to the main portal
-root URL.
-* **500 Internal Server Error / 502 Bad Gateway:** Backend application or web server fault. Check
-if multiple users are affected and escalate immediately to Tier-2 / Systems Administration.
-* **504 Gateway Timeout:** Server overload or upstream timeout. Advise user to wait 5 minutes and
-retry; log incident if persistent.
+# Student Guide: Troubleshooting E-Campus Portal Login Issues
+
+Having trouble signing into the **ICDFA E-Campus Portal**? Follow these quick steps in order before contacting the ICT Helpdesk.
+
+---
+
+## 1. Check the Official Portal Link & Email Format
+* **Verify the URL:** Make sure you are on the official login page (`https://icdfa.edu.ng`) and not an old saved bookmark or search engine link.
+* **Use Your Official Email:** Confirm you are entering your registered institutional/official email address with no extra spaces before or after it.
+* **Check Caps Lock:** Passwords are case-sensitive—ensure `Caps Lock` is turned off before typing.
+
+---
+
+## 2. Choose the Right Sign-In Method
+* **Standard Login:** Enter your official email address and portal password, then click **Sign in securely**.
+* **Microsoft Single Sign-On (SSO):** If your account is linked to Microsoft 365, click **Continue with Microsoft** instead of typing a separate password.
+
+---
+
+## 3. Quick Browser Fixes (Solves 80% of Login Issues)
+1. **Try an Incognito / Private Window:** Open a private browser window (`Ctrl + Shift + N` in Chrome/Edge) and try logging in. If it works there, old browser data is blocking your normal window.
+2. **Clear Browser Cache & Cookies:** Open your browser settings, clear cached images/files and cookies for `campus.icdfa.edu.ng`, restart the browser, and try again.
+3. **Disable Conflicting Extensions:** Temporarily turn off aggressive ad-blockers or VPNs that may block portal authentication tokens.
+
+---
+
+## 4. Resetting a Forgotten Password
+1. On the sign-in screen, click **Forgot password?**.
+2. Enter your registered official email address and submit the request.
+3. Check your **Inbox** (and your **Spam / Junk** folder) for the reset link—allow up to 5 minutes for delivery.
+
+---
+
+## 5. Still Locked Out? Contact the ICT Helpdesk
+If you have tried all steps above and still cannot access your account, submit a support request with:
+* Your **Full Name** and **Registered Email Address**
+* The **exact error message** or screenshot you see on screen
+* Which **browser and device** you are using (e.g., Chrome on Windows)
+
+> **Security Reminder:** ICDFA ICT Support staff will **never** ask you for your password. Never share your password in an email or support chat.
